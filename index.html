@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corrector de Redacciones Primaria (Classroom Pro)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin 1.15s linear infinite;
+        }
+        #privacy-canvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+        /* Scrollbar sutil para paneles extensos */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Cabecera Principal -->
+    <header class="bg-gradient-to-r from-sky-600 via-cyan-600 to-teal-600 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2 rounded-xl backdrop-blur-sm shadow-inner">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 sm:h-7 sm:w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">Corrector de Redacciones</h1>
+                        <span class="bg-amber-300 text-amber-950 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full">Classroom Pro</span>
+                    </div>
+                    <p class="text-sky-100 text-xs font-medium">Educación Primaria · Rúbrica IA, Privacidad RGPD y Google Classroom</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+                <span class="hidden xl:inline-flex items-center gap-1.5 bg-white/15 px-3 py-1.5 rounded-full text-xs font-medium">
+                    <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+                    <span>Privacidad Local Activa</span>
+                </span>
+                <button type="button" id="btn-open-guide" class="flex items-center gap-1.5 bg-white text-sky-800 hover:bg-sky-50 active:bg-sky-100 px-3 py-2 rounded-xl text-xs font-bold transition shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    <span>Instrucciones de uso</span>
+                </button>
+                <button type="button" id="btn-open-settings" class="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 active:bg-white/30 px-3 py-2 rounded-xl text-xs font-semibold transition border border-white/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span>Configuración API</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor de Notificaciones Flotantes -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- MODAL 1: INSTRUCCIONES DE USO -->
+    <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-sky-600 to-teal-600 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    <h2 class="text-lg font-extrabold">Guía Rápida de Uso en el Aula</h2>
+                </div>
+                <button type="button" id="btn-close-guide" class="text-white/80 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700 leading-relaxed">
+                <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 space-y-1.5">
+                    <h3 class="font-extrabold text-sky-950 flex items-center gap-2">
+                        <span class="bg-sky-600 text-white w-5 h-5 rounded-full inline-flex items-center justify-center text-xs">1</span>
+                        Flujo diario con redacciones en papel y Google Classroom
+                    </h3>
+                    <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm text-sky-900 pl-1">
+                        <li>Elige el <strong>ciclo de Primaria</strong> (1º-2º, 3º-4º o 5º-6º) para adaptar la exigencia de la rúbrica.</li>
+                        <li>Haz una <strong>foto</strong> con el móvil/tablet, sube la imagen o usa la pestaña <strong>Texto / Ejemplo</strong> para probar.</li>
+                        <li>Tapa el nombre con <strong>Ocultar cabecera (Top 15%)</strong> o el <strong>pincel</strong> antes de analizar.</li>
+                        <li>Revisa o ajusta las puntuaciones (1-4), copia el <strong>comentario motivador</strong> en Google Classroom y guarda la fila en el <strong>Registro de Clase</strong>.</li>
+                    </ol>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-1.5">
+                    <h3 class="font-extrabold text-amber-950 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-600" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                        </svg>
+                        Privacidad y protección de datos (RGPD)
+                    </h3>
+                    <p class="text-xs sm:text-sm text-amber-900">
+                        <strong>Nunca envíes nombres de alumnos a la IA.</strong> Tapa siempre el nombre en la foto antes de pulsar <em>Analizar</em>. El nombre o número de lista que escribas en el <strong>Registro de Clase</strong> se queda guardado exclusivamente en la memoria local de tu navegador y nunca viaja a Gemini.
+                    </p>
+                </div>
+
+                <div class="bg-teal-50 border border-teal-200 rounded-xl p-4 space-y-1.5">
+                    <h3 class="font-extrabold text-teal-950 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                        </svg>
+                        Publicar en Google Sites y configurar la clave API
+                    </h3>
+                    <p class="text-xs sm:text-sm text-teal-900">
+                        Si no configuras clave API, la app funciona en <strong>modo simulación/demo</strong> para que puedas probar todas sus funciones al instante. Para corrección real con IA en tu <strong>Google Site</strong> privado (restringido a tu cuenta docente), obtén una clave en Google AI Studio y pégala en el botón <strong>Configuración API</strong>.
+                    </p>
+                </div>
+
+                <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 space-y-1.5">
+                    <h3 class="font-extrabold text-indigo-950 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                        Pesos de la rúbrica y Radiografía del aula
+                    </h3>
+                    <p class="text-xs sm:text-sm text-indigo-900">
+                        Puedes ajustar los porcentajes de cada criterio (por defecto 30%, 25%, 25% y 20%) y la nota sobre 10 se recalcula al instante. Al guardar alumnos en el registro, la <strong>Radiografía del aula</strong> detecta qué criterio necesita más refuerzo y te sugiere actividades de repaso para la siguiente clase.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+                <button type="button" id="btn-close-guide-footer" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                    Entendido, ¡a corregir!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CONFIGURACIÓN API -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                    </svg>
+                    <span>Configuración de Clave API (Gemini)</span>
+                </h3>
+                <button type="button" id="btn-close-settings" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Pega aquí tu clave de <strong>Google AI Studio</strong> (se guarda solo en este navegador). Si la dejas vacía, la aplicación funcionará en <strong>modo demostración</strong> evaluando de forma inteligente para que puedas probarla sin interrupciones.
+            </p>
+            <div>
+                <label for="custom-api-key" class="block text-xs font-bold text-slate-700 mb-1">Clave API de Gemini:</label>
+                <input type="password" id="custom-api-key" placeholder="AIzaSy..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 focus:border-sky-500 focus:bg-white focus:outline-none">
+            </div>
+            <div class="flex items-center justify-between pt-2">
+                <button type="button" id="btn-clear-api-key" class="px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-xl transition">Borrar clave (Modo Demo)</button>
+                <button type="button" id="btn-save-api-key" class="px-4 py-2 text-xs font-bold text-white bg-sky-600 hover:bg-sky-700 rounded-xl shadow-sm transition">Guardar clave</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+
+        <!-- FILA 1: CAPTURA/ENTRADA (5 COLS) + RÚBRICA Y RESULTADO (7 COLS) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- COLUMNA IZQUIERDA: CICLO, FOTO/PRIVACIDAD O TEXTO/EJEMPLO -->
+            <section class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 flex flex-col justify-between space-y-5">
+                <div class="space-y-4">
+                    <!-- 1. Selector de Ciclo -->
+                    <div>
+                        <label for="ciclo-select" class="block text-sm font-bold text-slate-800 mb-1.5">
+                            1. Ciclo de Educación Primaria
+                        </label>
+                        <select id="ciclo-select" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition">
+                            <option value="1-2">1º - 2º Primaria (Iniciación: trazo, separación, mayúsculas)</option>
+                            <option value="3-4" selected>3º - 4º Primaria (Consolidación: frases, puntos, vocabulario)</option>
+                            <option value="5-6">5º - 6º Primaria (Avanzado: párrafos, tildes, conectores)</option>
+                        </select>
+                        <p id="ciclo-desc-banner" class="text-xs text-sky-900 bg-sky-50/90 border border-sky-100 rounded-xl p-2.5 mt-2 leading-snug">
+                            <strong>Descriptores 3º-4º:</strong> Se valora estructura inicio-nudo-desenlace, uso de puntos y comas básicas, y vocabulario sin repeticiones.
+                        </p>
+                    </div>
+
+                    <!-- 2. Pestañas de Entrada: Foto/Cámara vs Texto/Ejemplo -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-slate-800">2. Redacción del alumno</span>
+                            <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+                                <button type="button" id="tab-photo" class="px-3 py-1 rounded-lg text-xs font-bold bg-white text-sky-700 shadow-sm transition">
+                                    Foto / Cámara
+                                </button>
+                                <button type="button" id="tab-text" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-800 transition">
+                                    Texto / Ejemplo
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- PESTAÑA FOTO -->
+                        <div id="panel-input-photo" class="space-y-3">
+                            <div id="upload-dropzone" class="border-2 border-dashed border-sky-300 bg-sky-50/50 hover:bg-sky-50 rounded-2xl p-6 text-center transition cursor-pointer relative">
+                                <input type="file" id="image-input" accept="image/*" capture="environment" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                                <div class="mx-auto w-12 h-12 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center mb-2.5 shadow-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                </div>
+                                <p class="text-sm font-bold text-slate-700">Hacer foto o subir imagen</p>
+                                <p class="text-xs text-slate-500 mt-1">Pulsa para usar la cámara o elegir archivo de galería</p>
+                            </div>
+
+                            <!-- Vista previa + Herramientas de Privacidad -->
+                            <div id="preview-wrapper" class="hidden space-y-2.5">
+                                <div class="relative rounded-xl overflow-hidden border border-slate-300 bg-slate-900 flex items-center justify-center shadow-inner">
+                                    <canvas id="privacy-canvas" class="max-w-full max-h-72 w-auto h-auto block"></canvas>
+                                </div>
+
+                                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-2">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs font-bold text-amber-950 flex items-center gap-1.5">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-600 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                                                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+                                            </svg>
+                                            <span>Privacidad: Pincel o franja superior</span>
+                                        </span>
+                                        <span class="text-[10px] font-bold text-amber-800 bg-amber-200/70 px-2 py-0.5 rounded-full">Pincel activo</span>
+                                    </div>
+                                    <p class="text-[11px] text-amber-800 leading-tight">
+                                        Arrastra el dedo o ratón para pintar sobre el nombre, o usa la franja rápida arriba del todo:
+                                    </p>
+                                    <div class="flex flex-wrap gap-1.5 pt-0.5">
+                                        <button type="button" id="btn-cover-top" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg transition shadow-sm">
+                                            Ocultar cabecera (Top 15%)
+                                        </button>
+                                        <button type="button" id="btn-reset-image" class="px-2.5 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-medium rounded-lg transition">
+                                            Limpiar máscara
+                                        </button>
+                                        <button type="button" id="btn-change-image" class="px-2.5 py-1.5 bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-semibold rounded-lg transition ml-auto">
+                                            Cambiar foto
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PESTAÑA TEXTO / EJEMPLO -->
+                        <div id="panel-input-text" class="hidden space-y-2.5">
+                            <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                                <span class="text-xs font-semibold text-slate-600">¿Quieres probar rápido?</span>
+                                <button type="button" id="btn-load-example" class="text-xs font-bold text-sky-700 hover:text-sky-900 bg-sky-100 hover:bg-sky-200 px-2.5 py-1 rounded-lg transition">
+                                    Cargar redacción de ejemplo
+                                </button>
+                            </div>
+                            <textarea id="essay-text-input" rows="7" placeholder="Escribe o pega aquí la redacción del alumno (sin escribir su nombre real)..." class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white p-3 text-sm text-slate-800 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 leading-relaxed"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón Principal de Análisis -->
+                <div class="space-y-2 pt-1">
+                    <button type="button" id="btn-analyze" class="w-full py-3.5 px-5 rounded-xl font-bold text-white bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-700 hover:to-teal-700 shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span>Analizar Redacción</span>
+                    </button>
+                    <p id="mode-indicator" class="text-[11px] text-center text-slate-400">
+                        Modo Demo activo si no hay clave API · Configúrala arriba para usar Gemini en vivo.
+                    </p>
+                </div>
+            </section>
+
+            <!-- COLUMNA DERECHA: PESOS, RÚBRICA INTERACTIVA, FALTAS Y COMENTARIO -->
+            <section class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 flex flex-col space-y-5">
+
+                <!-- Panel de Pesos Porcentuales (Siempre visible y ajustable) -->
+                <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-3.5 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Pesos de la rúbrica</span>
+                            <span id="weights-total-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                                Total: 100%
+                            </span>
+                        </div>
+                        <button type="button" id="btn-reset-weights" class="text-xs font-semibold text-sky-700 hover:text-sky-900 underline">
+                            Restablecer (30/25/25/20)
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <div>
+                            <label for="weight-orden" class="block text-[11px] font-semibold text-slate-600 mb-1">Orden (%)</label>
+                            <input type="number" id="weight-orden" min="0" max="100" value="30" class="weight-input w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-sky-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="weight-vocabulario" class="block text-[11px] font-semibold text-slate-600 mb-1">Vocabulario (%)</label>
+                            <input type="number" id="weight-vocabulario" min="0" max="100" value="25" class="weight-input w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-sky-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="weight-creatividad" class="block text-[11px] font-semibold text-slate-600 mb-1">Creatividad (%)</label>
+                            <input type="number" id="weight-creatividad" min="0" max="100" value="25" class="weight-input w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-sky-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="weight-ortografia" class="block text-[11px] font-semibold text-slate-600 mb-1">Ortografía (%)</label>
+                            <input type="number" id="weight-ortografia" min="0" max="100" value="20" class="weight-input w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-sky-500 focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estado Cargando -->
+                <div id="loading-state" class="hidden my-auto text-center py-14 px-4 space-y-3">
+                    <div class="mx-auto w-14 h-14 border-4 border-sky-200 border-t-sky-600 rounded-full animate-spin-slow"></div>
+                    <h3 class="text-base font-bold text-slate-800">Evaluando la redacción...</h3>
+                    <p class="text-xs text-slate-500">Aplicando descriptores del ciclo seleccionado y preparando el feedback.</p>
+                </div>
+
+                <!-- Panel de Rúbrica y Resultados (Siempre accesible para editar o tras analizar) -->
+                <div id="rubric-workspace" class="space-y-5">
+
+                    <!-- Marcador Superior de Nota -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-sky-50 border border-emerald-200/80 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="space-y-1 text-center sm:text-left">
+                            <span id="eval-source-badge" class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-teal-800 bg-teal-100 px-2 py-0.5 rounded-full">
+                                Rúbrica lista para evaluar o ajustar
+                            </span>
+                            <div id="classroom-quick-summary" class="text-xs sm:text-sm font-bold text-slate-800 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">
+                                Orden: 3 | Vocabulario: 3 | Creatividad: 3 | Ortografía: 3
+                            </div>
+                            <p class="text-[11px] text-slate-500">Haz clic en cualquier nivel (4, 3, 2, 1) para editar manualmente.</p>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white px-4 py-2.5 rounded-2xl shadow-sm border border-emerald-200 shrink-0">
+                            <div class="text-right">
+                                <span class="block text-[10px] font-extrabold text-slate-400 uppercase">Nota Final</span>
+                                <span class="text-xs font-medium text-slate-500">Sobre 10</span>
+                            </div>
+                            <div id="final-score-display" class="text-3xl sm:text-4xl font-extrabold text-teal-600">
+                                7.5
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Criterios Interactivos -->
+                    <div id="rubric-criteria-list" class="space-y-3">
+                        <!-- Renderizado por JS -->
+                    </div>
+
+                    <!-- Faltas sugeridas y Transcripción -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-rose-50/70 border border-rose-200/80 rounded-xl p-3.5 space-y-2">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-rose-800 flex items-center gap-1.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                                </svg>
+                                Palabras / faltas sugeridas para revisar
+                            </h4>
+                            <ul id="mistakes-list" class="space-y-1.5 text-xs text-slate-700">
+                                <li class="text-slate-500 italic">Analiza o carga un ejemplo para ver sugerencias ortográficas.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd" />
+                                </svg>
+                                Texto leído / analizado
+                            </h4>
+                            <p id="transcription-text" class="text-xs text-slate-600 italic leading-relaxed max-h-24 overflow-y-auto pr-1">
+                                Aún no se ha analizado ninguna redacción en esta sesión.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Comentario para Google Classroom -->
+                    <div class="bg-sky-50/80 border border-sky-200 rounded-xl p-4 space-y-2.5">
+                        <label for="classroom-comment" class="block text-xs font-bold uppercase tracking-wider text-sky-900">
+                            Comentario constructivo para el alumno (Google Classroom)
+                        </label>
+                        <textarea id="classroom-comment" rows="3" placeholder="Aquí aparecerá el comentario motivador en segunda persona listo para copiar..." class="w-full rounded-xl border border-sky-200 bg-white p-3 text-sm text-slate-800 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"></textarea>
+                        <button type="button" id="btn-copy-comment" class="w-full sm:w-auto py-2.5 px-4 rounded-xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition flex items-center justify-center gap-2 text-xs sm:text-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                            </svg>
+                            <span id="copy-btn-text">Copiar comentario</span>
+                        </button>
+                    </div>
+
+                    <!-- Guardar en Registro de Clase -->
+                    <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                        <div class="flex-grow">
+                            <label for="student-name-input" class="block text-[10px] font-bold uppercase tracking-wider text-indigo-900 mb-1">
+                                Nombre o Nº de lista (solo local, no se envía a la IA)
+                            </label>
+                            <input type="text" id="student-name-input" placeholder="Ej. 07 - Mateo R." class="w-full rounded-xl border border-indigo-200 bg-white px-3.5 py-2 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                        </div>
+                        <button type="button" id="btn-save-registry" class="sm:mt-4 py-2.5 px-4 rounded-xl font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition flex items-center justify-center gap-1.5 text-xs sm:text-sm shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            </svg>
+                            <span>Guardar en el Registro de Clase</span>
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- FILA 2: RADIOGRAFÍA DEL AULA -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-800 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
+                        <span>Radiografía del Aula</span>
+                    </h2>
+                    <p class="text-xs text-slate-500">Diagnóstico grupal automático a partir de los alumnos guardados en el Registro de Clase.</p>
+                </div>
+                <button type="button" id="btn-refresh-radiography" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition self-start sm:self-auto">
+                    Actualizar radiografía
+                </button>
+            </div>
+
+            <div id="radiography-content" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+                    <span class="text-[11px] font-bold uppercase text-slate-400">Nota media del grupo</span>
+                    <div id="class-avg-score" class="text-2xl font-extrabold text-slate-800 mt-1">— / 10</div>
+                    <p id="class-avg-sub" class="text-xs text-slate-500 mt-1">Guarda alumnos para calcular la media.</p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+                    <span class="text-[11px] font-bold uppercase text-slate-400">Promedio por criterio (1-4)</span>
+                    <div id="class-criteria-avgs" class="text-xs font-semibold text-slate-700 mt-1.5 space-y-1">
+                        <div>Orden: — · Vocabulario: —</div>
+                        <div>Creatividad: — · Ortografía: —</div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-4">
+                    <span class="text-[11px] font-bold uppercase text-amber-800">Criterio más débil y repaso sugerido</span>
+                    <div id="class-weakest-title" class="text-sm font-extrabold text-amber-950 mt-1">Sin datos suficientes</div>
+                    <p id="class-review-tips" class="text-xs text-amber-900 mt-1 leading-relaxed">
+                        Cuando registres al menos un alumno, aquí verás qué reforzar en la próxima sesión de aula.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FILA 3: REGISTRO DE CLASE Y EXPORTACIÓN EXCEL / CSV -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Registro de Clase</h2>
+                        <span id="registry-count-badge" class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full">0 alumnos</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Almacenado localmente en tu navegador. Descarga un CSV compatible con Excel y Google Sheets/Classroom.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btn-clear-registry" class="px-3 py-2 text-xs font-semibold text-slate-600 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 rounded-xl transition">
+                        Vaciar lista
+                    </button>
+                    <button type="button" id="btn-export-csv" class="px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 rounded-xl shadow-sm transition flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        <span>Descargar Excel / CSV para Classroom</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase tracking-wider bg-slate-50/80">
+                            <th class="py-3 px-3 rounded-tl-lg">Alumno / Nº</th>
+                            <th class="py-3 px-3">Ciclo</th>
+                            <th class="py-3 px-3">Criterios (1-4)</th>
+                            <th class="py-3 px-3">Nota / 10</th>
+                            <th class="py-3 px-3">Comentario Classroom</th>
+                            <th class="py-3 px-3 text-right rounded-tr-lg">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registry-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                        <tr>
+                            <td colspan="6" class="py-8 text-center text-slate-400 text-xs">
+                                Aún no hay alumnos registrados. Evalúa una redacción y pulsa <strong>"Guardar en el Registro de Clase"</strong>.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="text-center py-4 text-xs text-slate-400">
+        Corrector de Redacciones Primaria (Classroom Pro) · Herramienta de apoyo docente.
+    </footer>
+
+    <script>
+        // --- CONSTANTES Y ESTADO ---
+        const STORAGE_KEY_API = "corrector_primaria_gemini_api_key";
+        const STORAGE_KEY_REGISTRY = "corrector_primaria_registro_v2";
+
+        const CYCLE_DESCRIPTORS = {
+            "1-2": {
+                banner: "<strong>Descriptores 1º-2º:</strong> Se valora trazo legible, separación entre palabras, mayúscula al empezar y punto final, con tono muy animador.",
+                orden: {
+                    4: "Ordena las ideas con principio y final claros; el texto se entiende de principio a fin.",
+                    3: "Sigue un orden bastante claro, aunque alguna frase queda un poco suelta.",
+                    2: "Mezcla algunas ideas, pero se intuye de qué trata la historia o el tema.",
+                    1: "Cuesta seguir el orden de las ideas; necesita ayuda para organizar el relato."
+                },
+                vocabulario: {
+                    4: "Separa bien las palabras y usa frases completas con palabras variadas.",
+                    3: "Separa casi todas las palabras y escribe frases sencillas que se entienden.",
+                    2: "Junta algunas palabras o repite mucho 'y' o 'luego', pero se lee bien.",
+                    1: "Tiene dificultades para separar palabras o construir frases completas."
+                },
+                creatividad: {
+                    4: "Aporta detalles bonitos e imaginativos con mucho esfuerzo y ganas.",
+                    3: "Cuenta lo pedido con algún detalle interesante para su edad.",
+                    2: "Escribe pocas ideas o algo cortas, pero responde al tema propuesto.",
+                    1: "Escribe muy poco o se aleja del tema de la redacción."
+                },
+                ortografia: {
+                    4: "Letra clara y limpia, con mayúscula inicial y punto final bien puestos.",
+                    3: "Letra comprensible con pequeños olvidos de mayúsculas o puntos.",
+                    2: "Varios tachones o faltas frecuentes de mayúsculas/puntuación propias del inicio.",
+                    1: "Letra difícil de leer o faltas muy frecuentes; conviene repasar despacio."
+                }
+            },
+            "3-4": {
+                banner: "<strong>Descriptores 3º-4º:</strong> Se valora estructura inicio-nudo-desenlace, uso de puntos y comas básicas, y vocabulario sin repeticiones.",
+                orden: {
+                    4: "Presenta principio, nudo y desenlace bien organizados en frases coherentes.",
+                    3: "Tiene inicio, desarrollo y cierre claros, con alguna transición mejorable.",
+                    2: "Se entiende el tema general, pero falta ordenar mejor algún momento del texto.",
+                    1: "Ideas desordenadas o sin cierre claro que dificultan seguir el hilo."
+                },
+                vocabulario: {
+                    4: "Vocabulario variado y preciso con frases bien construidas sin repetir siempre las mismas palabras.",
+                    3: "Usa palabras adecuadas y frases correctas, repitiendo algún término.",
+                    2: "Vocabulario algo básico y repeticiones frecuentes de conectores sencillos.",
+                    1: "Vocabulario muy limitado o frases entrecortadas difíciles de comprender."
+                },
+                creatividad: {
+                    4: "Desarrolla el tema con imaginación, buenos detalles y esfuerzo notable.",
+                    3: "Explica bien el tema e incorpora detalles que enriquecen el texto.",
+                    2: "Ideas algo superficiales o breves; puede ampliar detalles.",
+                    1: "Contenido escaso o poco conectado con lo que pedía la propuesta."
+                },
+                ortografia: {
+                    4: "Muy buena ortografía para el ciclo, puntuación cuidada y presentación limpia.",
+                    3: "Pocos errores ortográficos o de puntuación que no impiden la lectura.",
+                    2: "Varias faltas de ortografía o puntuación (mayúsculas, puntos, comas) a repasar.",
+                    1: "Abundantes faltas o presentación descuidada que entorpecen la lectura."
+                }
+            },
+            "5-6": {
+                banner: "<strong>Descriptores 5º-6º:</strong> Se valora la división en párrafos, uso de conectores variados, riqueza léxica y reglas generales de acentuación y puntuación.",
+                orden: {
+                    4: "Estructura sólida en párrafos bien hilados, con introducción, desarrollo y conclusión.",
+                    3: "Buena organización general en párrafos, con alguna transición algo brusca.",
+                    2: "Estructura básica o párrafos desiguales; conviene mejorar el hilo conductor.",
+                    1: "Falta estructura organizada o las ideas saltan sin coherencia."
+                },
+                vocabulario: {
+                    4: "Léxico rico y preciso con conectores variados y adecuados al tipo de texto.",
+                    3: "Vocabulario apropiado y conectores correctos, con margen para variar más.",
+                    2: "Uso repetitivo de palabras o conectores simples; conviene ampliar el léxico.",
+                    1: "Vocabulario pobre o impreciso que empobrece la expresión escrita."
+                },
+                creatividad: {
+                    4: "Enfoque original, profundo y bien argumentado o desarrollado con riqueza.",
+                    3: "Buen desarrollo del tema con ejemplos o ideas pertinentes.",
+                    2: "Desarrollo algo genérico o breve; se puede profundizar más.",
+                    1: "Tratamiento muy superficial o incompleto del tema planteado."
+                },
+                ortografia: {
+                    4: "Dominio notable de ortografía, tildes y signos de puntuación; texto limpio y cuidada presentación.",
+                    3: "Leves descuidos de acentuación, puntuación o grafía sin afectar a la comprensión.",
+                    2: "Errores recurrentes de tildes, puntuación o concordancia que conviene revisar.",
+                    1: "Errores frecuentes de ortografía y puntuación que dificultan la lectura fluida."
+                }
+            }
+        };
+
+        const EXAMPLE_ESSAYS = {
+            "1-2": "El perro de mi abuelo se llama Toby. Es marron y tiene las orejas muy grandes. Ayer fuimos al parque y corrimos mucho detras de una pelota roja. Toby se revolco en la hierba y luego nos dio muchos besos. Me encanto jugar con el.",
+            "3-4": "El pasado sábado fuimos de excursión al bosque con mi familia. Al principio estaba un poco nublado, pero después salió el sol y pudimos caminar por el sendero de los castaños. Encontramos huellas de animales y escuchamos cantar a los pájaros entre las ramas. Para comer nos sentamos en una mesa de madera y compartimos bocadillos y fruta. Al final de la tarde volvimos a casa cansados pero muy contentos.",
+            "5-6": "Aunque al principio parecía que iba a llover, la excursión escolar al parque natural resultó ser una experiencia inolvidable. Durante el recorrido, el guía nos explicó cómo se protege el ecosistema local y por qué es fundamental cuidar los ríos y los bosques. Sin embargo, lo que más me llamó la atención fue observar cómo trabajaba el equipo de guardas forestales. En conclusión, creo que estas salidas nos ayudan a valorar la naturaleza y a comprometernos más con el medio ambiente."
+        };
+
+        const REVIEW_TIPS_BY_CRITERION = {
+            orden: "Trabajar en la próxima sesión mapas de ideas rápidos (principio, desarrollo y final) y esquemas por párrafos antes de escribir.",
+            vocabulario: "Crear un 'muro de palabras' o banco de conectores y sinónimos en clase para evitar repeticiones al redactar.",
+            creatividad: "Plantear ejercicios de ampliación de detalles ('¿cómo era?, ¿qué sintió?, ¿dónde ocurrió?') y propuestas disparadoras motivadoras.",
+            ortografia: "Dedicar 10 minutos de repaso práctico a las reglas más frecuentes del ciclo (mayúsculas, puntos/comas o tildes) y a la revisión final antes de entregar."
+        };
+
+        const CRITERIA_KEYS = ["orden", "vocabulario", "creatividad", "ortografia"];
+        const CRITERIA_NAMES = {
+            orden: "Orden de las ideas",
+            vocabulario: "Vocabulario y frases",
+            creatividad: "Creatividad y contenido",
+            ortografia: "Ortografía y limpieza"
+        };
+
+        let activeInputTab = "photo"; // "photo" | "text"
+        let originalImage = null;
+        let isDrawingMask = false;
+        let lastPoint = null;
+
+        let weights = { orden: 30, vocabulario: 25, creatividad: 25, ortografia: 20 };
+        let scores = { orden: 3, vocabulario: 3, creatividad: 3, ortografia: 3 };
+        let currentMistakes = [];
+        let currentTranscription = "";
+        let currentSourceLabel = "Rúbrica lista para evaluar o ajustar";
+        let classRegistry = [];
+
+        // --- ELEMENTOS DEL DOM ---
+        const guideModal = document.getElementById("guide-modal");
+        const settingsModal = document.getElementById("settings-modal");
+        const customApiKeyInput = document.getElementById("custom-api-key");
+
+        const cicloSelect = document.getElementById("ciclo-select");
+        const cicloDescBanner = document.getElementById("ciclo-desc-banner");
+
+        const tabPhoto = document.getElementById("tab-photo");
+        const tabText = document.getElementById("tab-text");
+        const panelInputPhoto = document.getElementById("panel-input-photo");
+        const panelInputText = document.getElementById("panel-input-text");
+
+        const uploadDropzone = document.getElementById("upload-dropzone");
+        const imageInput = document.getElementById("image-input");
+        const previewWrapper = document.getElementById("preview-wrapper");
+        const privacyCanvas = document.getElementById("privacy-canvas");
+        const ctx = privacyCanvas.getContext("2d");
+
+        const btnCoverTop = document.getElementById("btn-cover-top");
+        const btnResetImage = document.getElementById("btn-reset-image");
+        const btnChangeImage = document.getElementById("btn-change-image");
+
+        const btnLoadExample = document.getElementById("btn-load-example");
+        const essayTextInput = document.getElementById("essay-text-input");
+        const btnAnalyze = document.getElementById("btn-analyze");
+        const modeIndicator = document.getElementById("mode-indicator");
+
+        const weightInputs = {
+            orden: document.getElementById("weight-orden"),
+            vocabulario: document.getElementById("weight-vocabulario"),
+            creatividad: document.getElementById("weight-creatividad"),
+            ortografia: document.getElementById("weight-ortografia")
+        };
+        const weightsTotalBadge = document.getElementById("weights-total-badge");
+        const btnResetWeights = document.getElementById("btn-reset-weights");
+
+        const loadingState = document.getElementById("loading-state");
+        const rubricWorkspace = document.getElementById("rubric-workspace");
+        const evalSourceBadge = document.getElementById("eval-source-badge");
+        const classroomQuickSummary = document.getElementById("classroom-quick-summary");
+        const finalScoreDisplay = document.getElementById("final-score-display");
+        const rubricCriteriaList = document.getElementById("rubric-criteria-list");
+        const mistakesList = document.getElementById("mistakes-list");
+        const transcriptionText = document.getElementById("transcription-text");
+        const classroomComment = document.getElementById("classroom-comment");
+        const btnCopyComment = document.getElementById("btn-copy-comment");
+        const copyBtnText = document.getElementById("copy-btn-text");
+
+        const studentNameInput = document.getElementById("student-name-input");
+        const btnSaveRegistry = document.getElementById("btn-save-registry");
+        const btnClearRegistry = document.getElementById("btn-clear-registry");
+        const btnExportCsv = document.getElementById("btn-export-csv");
+        const registryTbody = document.getElementById("registry-tbody");
+        const registryCountBadge = document.getElementById("registry-count-badge");
+
+        const btnRefreshRadiography = document.getElementById("btn-refresh-radiography");
+        const classAvgScore = document.getElementById("class-avg-score");
+        const classAvgSub = document.getElementById("class-avg-sub");
+        const classCriteriaAvgs = document.getElementById("class-criteria-avgs");
+        const classWeakestTitle = document.getElementById("class-weakest-title");
+        const classReviewTips = document.getElementById("class-review-tips");
+
+        // --- NOTIFICACIONES ---
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            const colors = {
+                info: "bg-slate-800 text-white",
+                success: "bg-emerald-600 text-white",
+                error: "bg-rose-600 text-white"
+            };
+            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto max-w-sm`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove("translate-y-2", "opacity-0");
+            });
+
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-2");
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        // --- MODALES (INSTRUCCIONES Y CONFIGURACIÓN API) ---
+        document.getElementById("btn-open-guide").addEventListener("click", () => guideModal.classList.remove("hidden"));
+        document.getElementById("btn-close-guide").addEventListener("click", () => guideModal.classList.add("hidden"));
+        document.getElementById("btn-close-guide-footer").addEventListener("click", () => guideModal.classList.add("hidden"));
+        guideModal.addEventListener("click", (e) => {
+            if (e.target === guideModal) guideModal.classList.add("hidden");
+        });
+
+        document.getElementById("btn-open-settings").addEventListener("click", () => {
+            customApiKeyInput.value = localStorage.getItem(STORAGE_KEY_API) || "";
+            settingsModal.classList.remove("hidden");
+        });
+        document.getElementById("btn-close-settings").addEventListener("click", () => settingsModal.classList.add("hidden"));
+        settingsModal.addEventListener("click", (e) => {
+            if (e.target === settingsModal) settingsModal.classList.add("hidden");
+        });
+
+        document.getElementById("btn-save-api-key").addEventListener("click", () => {
+            const key = customApiKeyInput.value.trim();
+            if (key) {
+                localStorage.setItem(STORAGE_KEY_API, key);
+                showToast("Clave API guardada en este navegador.", "success");
+            } else {
+                localStorage.removeItem(STORAGE_KEY_API);
+                showToast("Clave vacía: se usará el modo demostración.", "info");
+            }
+            updateModeIndicator();
+            settingsModal.classList.add("hidden");
+        });
+
+        document.getElementById("btn-clear-api-key").addEventListener("click", () => {
+            customApiKeyInput.value = "";
+            localStorage.removeItem(STORAGE_KEY_API);
+            updateModeIndicator();
+            showToast("Clave eliminada. Modo demostración activado.", "info");
+        });
+
+        function getApiKey() {
+            return (localStorage.getItem(STORAGE_KEY_API) || "").trim();
+        }
+
+        function updateModeIndicator() {
+            if (getApiKey()) {
+                modeIndicator.innerHTML = 'Clave API configurada · Analizando con <strong>Gemini API</strong>.';
+                modeIndicator.className = "text-[11px] text-center text-emerald-700 font-medium";
+            } else {
+                modeIndicator.innerHTML = 'Sin clave API configurada · Funciona en <strong>Modo Demo</strong> (o configura tu clave arriba).';
+                modeIndicator.className = "text-[11px] text-center text-slate-500";
+            }
+        }
+
+        // --- CICLO Y PESTAÑAS DE ENTRADA ---
+        cicloSelect.addEventListener("change", () => {
+            const desc = CYCLE_DESCRIPTORS[cicloSelect.value];
+            if (desc) {
+                cicloDescBanner.innerHTML = desc.banner;
+            }
+            renderRubricCriteria();
+        });
+
+        tabPhoto.addEventListener("click", () => {
+            activeInputTab = "photo";
+            tabPhoto.className = "px-3 py-1 rounded-lg text-xs font-bold bg-white text-sky-700 shadow-sm transition";
+            tabText.className = "px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-800 transition";
+            panelInputPhoto.classList.remove("hidden");
+            panelInputText.classList.add("hidden");
+        });
+
+        tabText.addEventListener("click", () => {
+            activeInputTab = "text";
+            tabText.className = "px-3 py-1 rounded-lg text-xs font-bold bg-white text-sky-700 shadow-sm transition";
+            tabPhoto.className = "px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-800 transition";
+            panelInputText.classList.remove("hidden");
+            panelInputPhoto.classList.add("hidden");
+        });
+
+        btnLoadExample.addEventListener("click", () => {
+            const ciclo = cicloSelect.value;
+            essayTextInput.value = EXAMPLE_ESSAYS[ciclo] || EXAMPLE_ESSAYS["3-4"];
+            showToast(`Ejemplo de ${ciclo.replace("-", "º-")}º Primaria cargado.`, "success");
+        });
+
+        // --- IMAGEN Y HERRAMIENTAS DE PRIVACIDAD (PINCEL + TOP 15%) ---
+        function handleImageFile(file) {
+            if (!file || !file.type.startsWith("image/")) {
+                showToast("Selecciona un archivo de imagen válido.", "error");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    originalImage = img;
+                    drawBaseImage();
+                    uploadDropzone.classList.add("hidden");
+                    previewWrapper.classList.remove("hidden");
+                    showToast("Imagen cargada. Tapa el nombre antes de analizar.", "info");
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function drawBaseImage() {
+            if (!originalImage) return;
+            const maxSide = 1400;
+            let w = originalImage.width;
+            let h = originalImage.height;
+            if (w > maxSide || h > maxSide) {
+                if (w >= h) {
+                    h = Math.round((h * maxSide) / w);
+                    w = maxSide;
+                } else {
+                    w = Math.round((w * maxSide) / h);
+                    h = maxSide;
+                }
+            }
+            privacyCanvas.width = w;
+            privacyCanvas.height = h;
+            ctx.drawImage(originalImage, 0, 0, w, h);
+        }
+
+        imageInput.addEventListener("change", (e) => {
+            if (e.target.files && e.target.files[0]) {
+                handleImageFile(e.target.files[0]);
+            }
+        });
+
+        uploadDropzone.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            uploadDropzone.classList.add("border-sky-500", "bg-sky-100/70");
+        });
+        uploadDropzone.addEventListener("dragleave", () => {
+            uploadDropzone.classList.remove("border-sky-500", "bg-sky-100/70");
+        });
+        uploadDropzone.addEventListener("drop", (e) => {
+            e.preventDefault();
+            uploadDropzone.classList.remove("border-sky-500", "bg-sky-100/70");
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                handleImageFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        function getCanvasPoint(clientX, clientY) {
+            const rect = privacyCanvas.getBoundingClientRect();
+            const scaleX = privacyCanvas.width / rect.width;
+            const scaleY = privacyCanvas.height / rect.height;
+            return {
+                x: (clientX - rect.left) * scaleX,
+                y: (clientY - rect.top) * scaleY
+            };
+        }
+
+        function startBrush(clientX, clientY) {
+            if (!originalImage) return;
+            isDrawingMask = true;
+            lastPoint = getCanvasPoint(clientX, clientY);
+            const brushSize = Math.max(18, Math.round(privacyCanvas.width * 0.035));
+            ctx.fillStyle = "#0f172a";
+            ctx.beginPath();
+            ctx.arc(lastPoint.x, lastPoint.y, brushSize / 2, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function moveBrush(clientX, clientY) {
+            if (!isDrawingMask || !lastPoint) return;
+            const pt = getCanvasPoint(clientX, clientY);
+            const brushSize = Math.max(18, Math.round(privacyCanvas.width * 0.035));
+            ctx.strokeStyle = "#0f172a";
+            ctx.lineWidth = brushSize;
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            ctx.beginPath();
+            ctx.moveTo(lastPoint.x, lastPoint.y);
+            ctx.lineTo(pt.x, pt.y);
+            ctx.stroke();
+            lastPoint = pt;
+        }
+
+        function stopBrush() {
+            isDrawingMask = false;
+            lastPoint = null;
+        }
+
+        privacyCanvas.addEventListener("mousedown", (e) => startBrush(e.clientX, e.clientY));
+        window.addEventListener("mousemove", (e) => moveBrush(e.clientX, e.clientY));
+        window.addEventListener("mouseup", stopBrush);
+
+        privacyCanvas.addEventListener("touchstart", (e) => {
+            if (e.touches.length === 1) {
+                e.preventDefault();
+                startBrush(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: false });
+        privacyCanvas.addEventListener("touchmove", (e) => {
+            if (e.touches.length === 1) {
+                e.preventDefault();
+                moveBrush(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: false });
+        privacyCanvas.addEventListener("touchend", stopBrush);
+
+        btnCoverTop.addEventListener("click", () => {
+            if (!originalImage) return;
+            const topBandHeight = Math.round(privacyCanvas.height * 0.15);
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, privacyCanvas.width, topBandHeight);
+            showToast("Franja protectora aplicada en el 15% superior.", "success");
+        });
+
+        btnResetImage.addEventListener("click", () => {
+            if (!originalImage) return;
+            drawBaseImage();
+            showToast("Máscara limpiada. Imagen original restaurada.", "info");
+        });
+
+        btnChangeImage.addEventListener("click", () => {
+            originalImage = null;
+            imageInput.value = "";
+            previewWrapper.classList.add("hidden");
+            uploadDropzone.classList.remove("hidden");
+        });
+
+        // --- PESOS Y CÁLCULO DE NOTA SOBRE 10 ---
+        function syncWeightsFromInputs() {
+            CRITERIA_KEYS.forEach((k) => {
+                const raw = parseFloat(weightInputs[k].value);
+                weights[k] = Number.isFinite(raw) && raw >= 0 ? raw : 0;
+            });
+
+            const total = CRITERIA_KEYS.reduce((acc, k) => acc + weights[k], 0);
+            weightsTotalBadge.textContent = `Total: ${total}%`;
+
+            if (total === 100) {
+                weightsTotalBadge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+            } else {
+                weightsTotalBadge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800";
+            }
+
+            updateScoreDisplay();
+        }
+
+        Object.values(weightInputs).forEach((input) => {
+            input.addEventListener("input", syncWeightsFromInputs);
+        });
+
+        btnResetWeights.addEventListener("click", () => {
+            weights = { orden: 30, vocabulario: 25, creatividad: 25, ortografia: 20 };
+            weightInputs.orden.value = 30;
+            weightInputs.vocabulario.value = 25;
+            weightInputs.creatividad.value = 25;
+            weightInputs.ortografia.value = 20;
+            syncWeightsFromInputs();
+            showToast("Pesos restablecidos a 30% / 25% / 25% / 20%.", "info");
+        });
+
+        function computeWeightedScore10(sc = scores, w = weights) {
+            const totalWeight = CRITERIA_KEYS.reduce((sum, k) => sum + (Number(w[k]) || 0), 0);
+            if (totalWeight <= 0) {
+                const avg4 = CRITERIA_KEYS.reduce((sum, k) => sum + sc[k], 0) / CRITERIA_KEYS.length;
+                return ((avg4 / 4) * 10).toFixed(1);
+            }
+            const weightedOn4 = CRITERIA_KEYS.reduce((sum, k) => sum + sc[k] * (Number(w[k]) || 0), 0) / totalWeight;
+            return ((weightedOn4 / 4) * 10).toFixed(1);
+        }
+
+        function updateScoreDisplay() {
+            const grade = computeWeightedScore10();
+            finalScoreDisplay.textContent = grade;
+            classroomQuickSummary.textContent =
+                `Orden: ${scores.orden} | Vocabulario: ${scores.vocabulario} | Creatividad: ${scores.creatividad} | Ortografía: ${scores.ortografia}`;
+        }
+
+        // --- RENDERIZADO DE RÚBRICA INTERACTIVA ---
+        function renderRubricCriteria() {
+            const ciclo = cicloSelect.value;
+            const descPack = CYCLE_DESCRIPTORS[ciclo] || CYCLE_DESCRIPTORS["3-4"];
+            rubricCriteriaList.innerHTML = "";
+
+            CRITERIA_KEYS.forEach((key) => {
+                const selectedScore = scores[key];
+                const criterionDescMap = descPack[key];
+                const currentDescriptor = criterionDescMap[selectedScore] || "";
+
+                const card = document.createElement("div");
+                card.className = "border border-slate-200 rounded-xl p-3.5 bg-slate-50/50 space-y-2.5";
+
+                let levelButtonsHtml = "";
+                [4, 3, 2, 1].forEach((lvl) => {
+                    const isActive = selectedScore === lvl;
+                    const activeClass = isActive
+                        ? "bg-sky-600 text-white border-sky-600 shadow-sm font-extrabold"
+                        : "bg-white text-slate-700 border-slate-200 hover:bg-sky-50 hover:border-sky-300 font-semibold";
+                    levelButtonsHtml += `
+                        <button type="button"
+                            data-criterion="${key}"
+                            data-level="${lvl}"
+                            class="level-select-btn py-2 px-2 rounded-lg border text-xs transition text-center ${activeClass}">
+                            ${lvl} ptos
+                        </button>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-extrabold text-slate-800">${CRITERIA_NAMES[key]}</span>
+                        <span class="text-[11px] font-bold text-sky-800 bg-sky-100 px-2 py-0.5 rounded-full">
+                            Nivel actual: ${selectedScore} / 4
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        ${levelButtonsHtml}
+                    </div>
+                    <p class="text-xs text-slate-600 bg-white border border-slate-200/80 rounded-lg px-3 py-2 leading-snug">
+                        ${escapeHtml(currentDescriptor)}
+                    </p>
+                `;
+
+                rubricCriteriaList.appendChild(card);
+            });
+
+            document.querySelectorAll(".level-select-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const k = btn.getAttribute("data-criterion");
+                    const lvl = parseInt(btn.getAttribute("data-level"), 10);
+                    scores[k] = lvl;
+                    updateScoreDisplay();
+                    renderRubricCriteria();
+                });
+            });
+        }
+
+        // --- ANÁLISIS CON GEMINI API + FALLBACK DEMO ---
+        async function callGeminiAPI(apiKey, ciclo, imageBase64, textContent) {
+            const cicloContext = {
+                "1-2": "1º y 2º de Primaria (6-8 años). Enfoque inicial: separación de palabras, mayúscula inicial, punto final, trazo comprensible y ánimo positivo.",
+                "3-4": "3º y 4º de Primaria (8-10 años). Enfoque de consolidación: inicio-nudo-desenlace, uso básico de puntos y comas, y vocabulario variado.",
+                "5-6": "5º y 6º de Primaria (10-12 años). Enfoque avanzado de Primaria: párrafos coherentes, conectores variados, riqueza léxica y reglas de acentuación/puntuación."
+            }[ciclo];
+
+            const systemInstruction = `Eres un maestro experto de Educación Primaria en España. Evalúa la redacción del alumnado con criterios formativos, cercanos y constructivos para ${cicloContext} Responde estrictamente en JSON válido.`;
+
+            const parts = [];
+            if (imageBase64) {
+                parts.push({
+                    text: "Lee y transcribe la redacción manuscrita de esta foto (ignora cualquier zona tapada con negro por privacidad), evalúa los 4 criterios de 1 a 4, detecta hasta 4 faltas o palabras a revisar y redacta un comentario motivador en segunda persona ('tú') para Google Classroom."
+                });
+                parts.push({
+                    inlineData: {
+                        mimeType: "image/jpeg",
+                        data: imageBase64
+                    }
+                });
+            } else {
+                parts.push({
+                    text: `Evalúa esta redacción de Primaria: """${textContent}""". Puntúa los 4 criterios del 1 al 4, detecta hasta 4 faltas o palabras a revisar y redacta un comentario motivador en segunda persona ('tú') para Google Classroom.`
+                });
+            }
+
+            const payload = {
+                contents: [{ role: "user", parts }],
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            transcripcion: { type: "STRING" },
+                            puntuaciones: {
+                                type: "OBJECT",
+                                properties: {
+                                    orden: { type: "INTEGER" },
+                                    vocabulario: { type: "INTEGER" },
+                                    creatividad: { type: "INTEGER" },
+                                    ortografia: { type: "INTEGER" }
+                                },
+                                required: ["orden", "vocabulario", "creatividad", "ortografia"]
+                            },
+                            faltas: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        mal: { type: "STRING" },
+                                        bien: { type: "STRING" }
+                                    },
+                                    required: ["mal", "bien"]
+                                }
+                            },
+                            comentario_alumno: { type: "STRING" }
+                        },
+                        required: ["transcripcion", "puntuaciones", "faltas", "comentario_alumno"]
+                    }
+                }
+            };
+
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const res = await fetch(endpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            if (!res.ok) {
+                const errorBody = await res.text();
+                throw new Error(`HTTP ${res.status}: ${errorBody}`);
+            }
+
+            const json = await res.json();
+            const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!rawText) throw new Error("La respuesta de Gemini no incluyó contenido.");
+            return JSON.parse(rawText);
+        }
+
+        function generateDemoEvaluation(ciclo, textOrLabel) {
+            const sample = (textOrLabel || "").trim();
+            const isText = sample.length > 15;
+            const wordCount = isText ? sample.split(/\s+/).length : 65;
+
+            const ordenScore = wordCount >= 55 ? 4 : wordCount >= 25 ? 3 : 2;
+            const vocabScore = ciclo === "5-6" ? 3 : 4;
+            const creatScore = wordCount >= 40 ? 4 : 3;
+            const ortoScore = ciclo === "1-2" ? 3 : 3;
+
+            const mistakesByCycle = {
+                "1-2": [
+                    { mal: "marron", bien: "marrón" },
+                    { mal: "detras", bien: "detrás" },
+                    { mal: "revolco", bien: "revolcó" }
+                ],
+                "3-4": [
+                    { mal: "estava", bien: "estaba" },
+                    { mal: "arboles", bien: "árboles" }
+                ],
+                "5-6": [
+                    { mal: "mas", bien: "más (cantidad)" },
+                    { mal: "tambien", bien: "también" }
+                ]
+            };
+
+            const commentByCycle = {
+                "1-2": "¡Qué buen trabajo has hecho contando tu historia! Se entiende muy bien lo que pasa y se nota tu esfuerzo. Para la próxima redacción, acuérdate de revisar las tildes y los puntos con calma.",
+                "3-4": "¡Muy buena redacción! Has organizado bien tus ideas y se lee con facilidad. Como reto para la siguiente, intenta variar un poco más las palabras al enlazar frases y repasar la ortografía antes de entregar.",
+                "5-6": "¡Excelente trabajo! Tu texto tiene un hilo conductor claro y transmite bien tus ideas. Para seguir mejorando, revisa la acentuación y los signos de puntuación en una lectura final antes de entregar."
+            };
+
+            return {
+                transcripcion: isText
+                    ? sample
+                    : `Redacción manuscrita evaluada en modo demostración (${ciclo.replace("-", "º-")}º Primaria). Añade tu clave de Gemini en 'Configuración API' para transcribir fotos reales.`,
+                puntuaciones: {
+                    orden: ordenScore,
+                    vocabulario: vocabScore,
+                    creatividad: creatScore,
+                    ortografia: ortoScore
+                },
+                faltas: mistakesByCycle[ciclo] || mistakesByCycle["3-4"],
+                comentario_alumno: commentByCycle[ciclo] || commentByCycle["3-4"]
+            };
+        }
+
+        btnAnalyze.addEventListener("click", async () => {
+            const ciclo = cicloSelect.value;
+            let imageBase64 = null;
+            let textInputVal = essayTextInput.value.trim();
+
+            if (activeInputTab === "photo") {
+                if (!originalImage) {
+                    showToast("Sube o haz una foto primero, o cambia a la pestaña 'Texto / Ejemplo'.", "error");
+                    return;
+                }
+                const dataUrl = privacyCanvas.toDataURL("image/jpeg", 0.85);
+                imageBase64 = dataUrl.split(",")[1];
+            } else {
+                if (!textInputVal) {
+                    showToast("Escribe una redacción o pulsa 'Cargar redacción de ejemplo'.", "error");
+                    return;
+                }
+            }
+
+            rubricWorkspace.classList.add("hidden");
+            loadingState.classList.remove("hidden");
+            btnAnalyze.disabled = true;
+
+            const apiKey = getApiKey();
+
+            try {
+                let evalData;
+                if (apiKey) {
+                    evalData = await callGeminiAPI(apiKey, ciclo, imageBase64, textInputVal);
+                    currentSourceLabel = "Evaluado con Gemini API";
+                } else {
+                    await new Promise((r) => setTimeout(r, 650));
+                    evalData = generateDemoEvaluation(ciclo, textInputVal || "Foto manuscrita");
+                    currentSourceLabel = "Modo Demo (Sin clave API)";
+                }
+
+                const clamp4 = (n) => Math.max(1, Math.min(4, Math.round(Number(n) || 3)));
+                scores = {
+                    orden: clamp4(evalData.puntuaciones?.orden),
+                    vocabulario: clamp4(evalData.puntuaciones?.vocabulario),
+                    creatividad: clamp4(evalData.puntuaciones?.creatividad),
+                    ortografia: clamp4(evalData.puntuaciones?.ortografia)
+                };
+
+                currentMistakes = Array.isArray(evalData.faltas) ? evalData.faltas.slice(0, 4) : [];
+                currentTranscription = evalData.transcripcion || "";
+                classroomComment.value = evalData.comentario_alumno || "";
+
+                evalSourceBadge.textContent = currentSourceLabel;
+                updateScoreDisplay();
+                renderRubricCriteria();
+                renderMistakesAndTranscription();
+
+                showToast(apiKey ? "Redacción evaluada con Gemini." : "Evaluación de ejemplo generada.", "success");
+            } catch (err) {
+                console.error(err);
+                const fallback = generateDemoEvaluation(ciclo, textInputVal || "Foto manuscrita");
+                scores = fallback.puntuaciones;
+                currentMistakes = fallback.faltas;
+                currentTranscription = fallback.transcripcion;
+                classroomComment.value = fallback.comentario_alumno;
+                currentSourceLabel = "Modo Demo (Fallback tras error API)";
+                evalSourceBadge.textContent = currentSourceLabel;
+                updateScoreDisplay();
+                renderRubricCriteria();
+                renderMistakesAndTranscription();
+                showToast("No se pudo conectar con la API; se ha aplicado el modo demo.", "error");
+            } finally {
+                loadingState.classList.add("hidden");
+                rubricWorkspace.classList.remove("hidden");
+                btnAnalyze.disabled = false;
+            }
+        });
+
+        function renderMistakesAndTranscription() {
+            mistakesList.innerHTML = "";
+            if (!currentMistakes.length) {
+                mistakesList.innerHTML = '<li class="text-emerald-700 font-semibold">¡Sin faltas marcadas para revisar!</li>';
+            } else {
+                currentMistakes.forEach((m) => {
+                    const li = document.createElement("li");
+                    li.className = "flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-rose-100";
+                    li.innerHTML = `
+                        <span class="line-through text-rose-600 font-medium">${escapeHtml(m.mal)}</span>
+                        <span class="text-slate-400">→</span>
+                        <span class="text-emerald-700 font-bold">${escapeHtml(m.bien)}</span>
+                    `;
+                    mistakesList.appendChild(li);
+                });
+            }
+
+            transcriptionText.textContent = currentTranscription || "Sin transcripción disponible.";
+        }
+
+        // --- COPIAR COMENTARIO PARA GOOGLE CLASSROOM ---
+        btnCopyComment.addEventListener("click", () => {
+            const textToCopy = classroomComment.value;
+            if (!textToCopy.trim()) {
+                showToast("No hay comentario para copiar.", "error");
+                return;
+            }
+            classroomComment.select();
+            classroomComment.setSelectionRange(0, 999999);
+            try {
+                document.execCommand("copy");
+                copyBtnText.textContent = "¡Copiado para Classroom!";
+                showToast("Comentario copiado al portapapeles.", "success");
+                setTimeout(() => {
+                    copyBtnText.textContent = "Copiar comentario";
+                }, 2200);
+            } catch (e) {
+                showToast("Selecciona el texto y usa Ctrl+C / Cmd+C para copiar.", "error");
+            }
+        });
+
+        // --- REGISTRO DE CLASE Y EXPORTACIÓN CSV / EXCEL ---
+        function loadRegistry() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_REGISTRY);
+                classRegistry = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(classRegistry)) classRegistry = [];
+            } catch (e) {
+                classRegistry = [];
+            }
+        }
+
+        function saveRegistry() {
+            try {
+                localStorage.setItem(STORAGE_KEY_REGISTRY, JSON.stringify(classRegistry));
+            } catch (e) {
+                // Ignorar límite de cuota local
+            }
+        }
+
+        btnSaveRegistry.addEventListener("click", () => {
+            const rawName = studentNameInput.value.trim();
+            const alumnoLabel = rawName || `Alumno ${classRegistry.length + 1}`;
+            const cicloText = cicloSelect.options[cicloSelect.selectedIndex].text.split(" (")[0];
+            const nota = computeWeightedScore10();
+
+            const entry = {
+                id: Date.now() + Math.random(),
+                alumno: alumnoLabel,
+                ciclo: cicloText,
+                orden: scores.orden,
+                vocabulario: scores.vocabulario,
+                creatividad: scores.creatividad,
+                ortografia: scores.ortografia,
+                nota: nota,
+                comentario: classroomComment.value.trim()
+            };
+
+            classRegistry.push(entry);
+            saveRegistry();
+            renderRegistryTable();
+            updateRadiography();
+            studentNameInput.value = "";
+            showToast(`Guardado "${alumnoLabel}" (${nota}/10) en el Registro de Clase.`, "success");
+        });
+
+        function renderRegistryTable() {
+            registryCountBadge.textContent = `${classRegistry.length} ${classRegistry.length === 1 ? "alumno" : "alumnos"}`;
+            registryTbody.innerHTML = "";
+
+            if (!classRegistry.length) {
+                registryTbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-400 text-xs">
+                            Aún no hay alumnos registrados. Evalúa una redacción y pulsa <strong>"Guardar en el Registro de Clase"</strong>.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            classRegistry.forEach((item) => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-slate-50/90 transition";
+                tr.innerHTML = `
+                    <td class="py-3 px-3 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(item.alumno)}</td>
+                    <td class="py-3 px-3 text-slate-600 text-xs whitespace-nowrap">${escapeHtml(item.ciclo)}</td>
+                    <td class="py-3 px-3 font-mono text-xs text-slate-700 whitespace-nowrap">
+                        O:${item.orden} · V:${item.vocabulario} · C:${item.creatividad} · Ort:${item.ortografia}
+                    </td>
+                    <td class="py-3 px-3 whitespace-nowrap">
+                        <span class="inline-block bg-teal-50 text-teal-700 border border-teal-200 font-extrabold px-2.5 py-0.5 rounded-lg text-xs sm:text-sm">
+                            ${escapeHtml(item.nota)}
+                        </span>
+                    </td>
+                    <td class="py-3 px-3 text-slate-600 max-w-xs truncate" title="${escapeHtml(item.comentario)}">
+                        ${escapeHtml(item.comentario)}
+                    </td>
+                    <td class="py-3 px-3 text-right whitespace-nowrap">
+                        <button type="button" data-id="${item.id}" class="delete-row-btn text-slate-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-50 transition" title="Eliminar fila">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                        </button>
+                    </td>
+                `;
+                registryTbody.appendChild(tr);
+            });
+
+            document.querySelectorAll(".delete-row-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const targetId = Number(btn.getAttribute("data-id"));
+                    classRegistry = classRegistry.filter((row) => row.id !== targetId);
+                    saveRegistry();
+                    renderRegistryTable();
+                    updateRadiography();
+                    showToast("Fila eliminada del registro.", "info");
+                });
+            });
+        }
+
+        btnClearRegistry.addEventListener("click", () => {
+            if (!classRegistry.length) return;
+            classRegistry = [];
+            saveRegistry();
+            renderRegistryTable();
+            updateRadiography();
+            showToast("Registro de clase vaciado.", "info");
+        });
+
+        btnExportCsv.addEventListener("click", () => {
+            if (!classRegistry.length) {
+                showToast("Guarda al menos un alumno antes de descargar el CSV.", "error");
+                return;
+            }
+
+            const header = [
+                "Alumno / Nº",
+                "Ciclo",
+                "Orden (1-4)",
+                "Vocabulario (1-4)",
+                "Creatividad (1-4)",
+                "Ortografía (1-4)",
+                "Nota Final (sobre 10)",
+                "Comentario Classroom"
+            ].join(";");
+
+            const rows = classRegistry.map((r) => {
+                const escapeCsv = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+                return [
+                    escapeCsv(r.alumno),
+                    escapeCsv(r.ciclo),
+                    r.orden,
+                    r.vocabulario,
+                    r.creatividad,
+                    r.ortografia,
+                    escapeCsv(String(r.nota).replace(".", ",")),
+                    escapeCsv(r.comentario)
+                ].join(";");
+            });
+
+            const csvString = "\uFEFF" + [header, ...rows].join("\n");
+            const blob = new Blob([csvString], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            const dateStr = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `Classroom_Redacciones_Primaria_${dateStr}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast("CSV / Excel descargado con codificación UTF-8.", "success");
+        });
+
+        // --- RADIOGRAFÍA DEL AULA ---
+        function updateRadiography() {
+            if (!classRegistry.length) {
+                classAvgScore.textContent = "— / 10";
+                classAvgSub.textContent = "Guarda alumnos para calcular la media.";
+                classCriteriaAvgs.innerHTML = `
+                    <div>Orden: — · Vocabulario: —</div>
+                    <div>Creatividad: — · Ortografía: —</div>
+                `;
+                classWeakestTitle.textContent = "Sin datos suficientes";
+                classReviewTips.textContent = "Cuando registres al menos un alumno, aquí verás qué reforzar en la próxima sesión de aula.";
+                return;
+            }
+
+            const count = classRegistry.length;
+            const sumGrades = classRegistry.reduce((acc, r) => acc + (parseFloat(String(r.nota).replace(",", ".")) || 0), 0);
+            const avgGrade = (sumGrades / count).toFixed(1);
+
+            const avgCrit = {};
+            CRITERIA_KEYS.forEach((k) => {
+                const s = classRegistry.reduce((acc, r) => acc + (Number(r[k]) || 0), 0);
+                avgCrit[k] = s / count;
+            });
+
+            classAvgScore.textContent = `${avgGrade} / 10`;
+            classAvgSub.textContent = `Calculado sobre ${count} ${count === 1 ? "alumno registrado" : "alumnos registrados"}.`;
+
+            classCriteriaAvgs.innerHTML = `
+                <div>Orden: <strong>${avgCrit.orden.toFixed(1)}</strong> · Vocabulario: <strong>${avgCrit.vocabulario.toFixed(1)}</strong></div>
+                <div>Creatividad: <strong>${avgCrit.creatividad.toFixed(1)}</strong> · Ortografía: <strong>${avgCrit.ortografia.toFixed(1)}</strong></div>
+            `;
+
+            // Detectar criterio más débil (menor promedio; en empate, prioriza orden de criterios)
+            let weakestKey = CRITERIA_KEYS[0];
+            CRITERIA_KEYS.forEach((k) => {
+                if (avgCrit[k] < avgCrit[weakestKey]) {
+                    weakestKey = k;
+                }
+            });
+
+            classWeakestTitle.textContent = `${CRITERIA_NAMES[weakestKey]} (${avgCrit[weakestKey].toFixed(1)} / 4)`;
+            classReviewTips.textContent = REVIEW_TIPS_BY_CRITERION[weakestKey];
+        }
+
+        btnRefreshRadiography.addEventListener("click", () => {
+            updateRadiography();
+            showToast("Radiografía del aula actualizada.", "info");
+        });
+
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = String(text ?? "");
+            return div.innerHTML;
+        }
+
+        // --- ARRANQUE INICIAL ---
+        loadRegistry();
+        updateModeIndicator();
+        updateScoreDisplay();
+        renderRubricCriteria();
+        renderRegistryTable();
+        updateRadiography();
+    </script>
+</body>
+</html>
